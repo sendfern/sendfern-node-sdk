@@ -1,0 +1,30 @@
+{
+  "name": "sendfern",
+  "version": "0.1.1",
+  "description": "Official Node.js client for the Sendfern email API",
+  "keywords": ["sendfern", "email", "email-api", "transactional-email", "newsletter", "ses"],
+  "homepage": "https://sendfern.com/docs/sdks/node",
+  "bugs": { "url": "https://github.com/sendfern/sendfern-node-sdk/issues" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sendfern/sendfern-node-sdk.git"
+  },
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": ["src"],
+  "sideEffects": false,
+  "engines": { "node": ">=18" },
+  "publishConfig": { "access": "public" },
+  "scripts": {
+    "test": "node --test"
+  }
+}
