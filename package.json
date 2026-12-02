@@ -1,5 +1,5 @@
 {
-  "name": "@sendfernv1/sdk",
+  "name": "sendfern",
   "version": "0.1.1",
   "description": "Official Node.js client for the Sendfern email API",
   "keywords": ["sendfern", "email", "email-api", "transactional-email", "newsletter", "ses"],
