@@ -10,11 +10,11 @@ It has no dependencies (it uses the built-in `fetch`) and ships TypeScript types
 ## Install
 
 ```bash
-npm install sendfern
+npm install @sendfernv1/sdk
 # or
-pnpm add sendfern
+pnpm add @sendfernv1/sdk
 # or
-yarn add sendfern
+yarn add @sendfernv1/sdk
 ```
 
 ## Quickstart
@@ -22,7 +22,7 @@ yarn add sendfern
 Create an API key in the dashboard, then:
 
 ```js
-import { Sendfern } from "sendfern";
+import { Sendfern } from "@sendfernv1/sdk";
 
 const sendfern = new Sendfern(process.env.SENDFERN_API_KEY);
 
@@ -94,7 +94,7 @@ A failed call throws `SendfernError` with the API's `type`, `code`, `message`
 and `param`, plus the HTTP `status` (0 when the API could not be reached).
 
 ```js
-import { SendfernError } from "sendfern";
+import { SendfernError } from "@sendfernv1/sdk";
 
 try {
   await sendfern.emails.send({ ... });
@@ -113,7 +113,7 @@ Sendfern signs every webhook with the endpoint's secret. Check the signature
 against the raw request body before you trust the payload:
 
 ```js
-import { verifyWebhook } from "sendfern";
+import { verifyWebhook } from "@sendfernv1/sdk";
 
 // rawBody: the request body exactly as received, before JSON.parse
 if (!verifyWebhook(process.env.SENDFERN_WEBHOOK_SECRET, req.headers["x-sendfern-signature"], rawBody)) {
