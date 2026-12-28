@@ -46,6 +46,21 @@ test("uses api.sendfern.com unless told otherwise", () => {
   }
 });
 
+test("saved sections", async () => {
+  seen.length = 0;
+  handler = (req) => (req.method === "DELETE" ? [204] : [200, { id: "sec_1", data: [] }]);
+  const section = { name: "Header", blocks: [{ type: "heading", text: "Hi", level: 1 }] };
+  const { sections } = client();
+  await sections.create(section);
+  await sections.list({ limit: 5 });
+  await sections.get("sec_1");
+  assert.equal(await sections.remove("sec_1"), null);
+  assert.deepEqual(seen.map((r) => `${r.method} ${r.url}`), [
+    "POST /v1/sections", "GET /v1/sections?limit=5", "GET /v1/sections/sec_1", "DELETE /v1/sections/sec_1",
+  ]);
+  assert.deepEqual(seen[0].body, section);
+});
+
 test("sends with auth, JSON and an idempotency key", async () => {
   seen.length = 0;
   handler = () => [201, { id: "em_1", status: "queued" }];

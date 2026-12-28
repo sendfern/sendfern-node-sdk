@@ -65,6 +65,7 @@ new Sendfern(apiKey, { baseUrl, timeoutMs, maxRetries, fetch });
 | `templates` | `create`, `list`, `get`, `update`, `remove`, `render` |
 | `audiences`, `contacts` | create, list, get, update, remove; `contacts.upsert(audienceId, {...})` |
 | `broadcasts` | create, list, get, update, remove, `checks`, `send({ scheduledAt })`, `cancel`, `test` |
+| `sections` | create, list, get, remove (newsletter blocks saved for reuse) |
 | `suppressions`, `webhooks`, `apiKeys` | the same operations as the API (`webhooks.test`, `.retry`, `.deliveries`) |
 | `stats.get`, `usage.get` | sending statistics and plan usage |
 

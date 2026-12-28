@@ -92,6 +92,15 @@ export interface Domain {
 }
 
 export type Json = Record<string, unknown>;
+
+/** Newsletter blocks kept for reuse. */
+export interface SavedSection {
+  id: string;
+  name: string;
+  blocks: Json[];
+  created_at: string;
+}
+
 type Params = Record<string, string | number | boolean | undefined>;
 
 export declare class SendfernError extends Error {
@@ -152,6 +161,12 @@ export declare class Sendfern {
     send(id: string, opts?: { scheduledAt?: Date | string }): Promise<Json>;
     cancel(id: string): Promise<Json>;
     test(id: string, to: string): Promise<Email>;
+  };
+  sections: {
+    create(section: { name: string; blocks: Json[] }): Promise<SavedSection>;
+    list(params?: Params): Promise<List<SavedSection>>;
+    get(id: string): Promise<SavedSection>;
+    remove(id: string): Promise<null>;
   };
   suppressions: {
     create(email: string): Promise<Json>;

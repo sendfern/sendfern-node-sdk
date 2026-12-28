@@ -15,7 +15,7 @@ export class SendfernError extends Error {
 
 const enc = encodeURIComponent;
 const DEFAULT_BASE_URL = "https://api.sendfern.com";
-const VERSION = "0.1.1"; // keep in step with package.json (a test checks)
+const VERSION = "0.1.2"; // keep in step with package.json (a test checks)
 
 export class Sendfern {
   /**
@@ -84,6 +84,12 @@ export class Sendfern {
       send: (id, opts = {}) => r("POST", `/v1/broadcasts/${enc(id)}/send`, opts.scheduledAt ? { scheduled_at: toIso(opts.scheduledAt) } : {}),
       cancel: (id) => r("POST", `/v1/broadcasts/${enc(id)}/cancel`),
       test: (id, to) => r("POST", `/v1/broadcasts/${enc(id)}/test`, { to }),
+    };
+    this.sections = {
+      create: (s) => r("POST", "/v1/sections", s),
+      list: list("/v1/sections"),
+      get: (id) => r("GET", `/v1/sections/${enc(id)}`),
+      remove: (id) => r("DELETE", `/v1/sections/${enc(id)}`),
     };
     this.suppressions = {
       create: (email) => r("POST", "/v1/suppressions", { email }),
