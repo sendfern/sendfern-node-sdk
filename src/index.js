@@ -15,7 +15,7 @@ export class SendfernError extends Error {
 
 const enc = encodeURIComponent;
 const DEFAULT_BASE_URL = "https://api.sendfern.com";
-const VERSION = "0.1.2"; // keep in step with package.json (a test checks)
+const VERSION = "0.1.3"; // keep in step with package.json (a test checks)
 
 export class Sendfern {
   /**
